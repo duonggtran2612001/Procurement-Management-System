@@ -1,0 +1,54 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url:
+    username:
+    password:
+  security:
+    oauth2:
+      client:
+        registration:
+          microsoft:
+            client-id:
+            client-secret:
+            scope:
+              - openid
+              - profile
+              - email
+          google:
+            client-id:
+            client-secret:
+            scope:
+              - email
+              - profile
+              - openid
+        provider:
+          microsoft:
+            issuer-uri: https://login.microsoftonline.com/{tenant-id}/v2.0
+
+jwt:
+  secret-key:
+
+microsoft:
+  service:
+    mail-sender:
+      tenant-id:
+      client-id:
+      client-secret:
+      sender-email:
+
+mail:
+  gmail:
+    senders:
+      account-service:
+        host: smtp.gmail.com
+        port: 587
+        username:
+        password:
+      alert:
+        host: smtp.gmail.com
+        port: 587
+        username:
+        password:

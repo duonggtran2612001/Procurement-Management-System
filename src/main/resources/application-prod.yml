@@ -1,0 +1,62 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST}:${DB_PORT}/${DB_NAME}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  security:
+    oauth2:
+      client:
+        registration:
+          microsoft:
+            client-id: ${MICROSOFT_CLIENT_ID}
+            client-secret: ${MICROSOFT_CLIENT_SECRET}
+            authorization-grant-type: authorization_code
+            redirect-uri: "http://localhost:8080/login/oauth2/code/microsoft"
+            scope:
+              - openid
+              - profile
+              - email
+          google:
+            client-id: ${GOOGLE_CLIENT_ID}
+            client-secret: ${GOOGLE_CLIENT_SECRET}
+            authorization-grant-type: authorization_code
+            redirect-uri: "http://localhost:8080/login/oauth2/code/google"
+            scope:
+              - email
+              - profile
+              - openid
+        provider:
+          microsoft:
+            authorization-uri: https://login.microsoftonline.com/${MICROSOFT_TENANT_ID}/oauth2/v2.0/authorize
+            token-uri: https://login.microsoftonline.com/${MICROSOFT_TENANT_ID}/oauth2/v2.0/token
+            jwk-set-uri: https://login.microsoftonline.com/${MICROSOFT_TENANT_ID}/discovery/v2.0/keys
+            user-info-uri: https://graph.microsoft.com/oidc/userinfo
+            user-name-attribute: sub
+
+jwt:
+  secret-key: ${JWT_SECRET_KEY}
+
+microsoft:
+  service:
+    mail-sender:
+      tenant-id: ${MICROSOFT_TENANT_ID}
+      client-id: ${MICROSOFT_CLIENT_ID}
+      client-secret: ${MICROSOFT_MAIL_SECRET}
+      sender-email: ${MICROSOFT_SENDER_EMAIL}
+
+mail:
+  gmail:
+    senders:
+      account-service:
+        host: smtp.gmail.com
+        port: 587
+        username: ${GMAIL_ACCOUNT_USERNAME}
+        password: ${GMAIL_ACCOUNT_PASSWORD}
+      alert:
+        host: smtp.gmail.com
+        port: 587
+        username: ${GMAIL_ALERT_USERNAME}
+        password: ${GMAIL_ALERT_PASSWORD}
