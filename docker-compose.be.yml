@@ -1,0 +1,20 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: something-service:latest
+    container_name: my-backend
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DB_HOST: my-postgres   # override riêng, không đưa vào .env vì nó phụ thuộc network Docker
+    ports:
+      - "8080:8080"
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    external: true

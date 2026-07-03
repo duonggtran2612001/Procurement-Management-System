@@ -50,6 +50,7 @@ build/
 # Sensitive config — KHÔNG commit
 application-dev.yml
 docker-compose.yml
+.env
 
 # OS
 .DS_Store
